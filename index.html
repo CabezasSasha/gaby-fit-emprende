@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una pausa para mirar tu estudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="dot"></span> Carpeta de conversación · confidencial</div>
+    <h1 class="title">Una pausa para mirar tu estudio</h1>
+    <p class="lead">Un espacio para ordenar cómo está funcionando realmente tu estudio de Pilates: no es una auditoría, es una conversación. Podés responder con estimaciones y dejar temas para charlar en persona.</p>
+    <div class="hero-meta">
+      <span><strong>Tiempo aprox.:</strong> 60 minutos</span>
+      <span><strong>Podés</strong> completarla en varias veces</span>
+      <span><strong>Uso:</strong> confidencial</span>
+    </div>
+    <div class="springs" id="springs"></div>
+  </div>
+</div>
+
+<div class="wrap">
+<form id="studioForm" action="https://formspree.io/f/mqpkabnn" method="POST">
+  <input type="hidden" name="_subject" value="Nueva carpeta completada — Una pausa para mirar tu estudio">
+  <input type="hidden" name="_template" value="box">
+  <input type="hidden" name="_captcha" value="false">
+
+  <!-- 00 Datos del estudio -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">01</span><h2>Tu estudio hoy</h2></div>
+    <p class="section-note">Algunos datos para ubicarnos.</p>
+
+    <div class="field cols2">
+      <div><label class="q">Nombre del estudio</label><input type="text" name="nombre_estudio"></div>
+      <div><label class="q">Barrio o localidad</label><input type="text" name="barrio"></div>
+    </div>
+    <div class="field cols2">
+      <div><label class="q">Fecha de apertura</label><input type="text" name="fecha_apertura"></div>
+      <div><label class="q">Cantidad de reformers o puestos</label><input type="text" name="cant_reformers"></div>
+    </div>
+    <div class="field cols2">
+      <div><label class="q">Alumnos activos (aprox.)</label><input type="text" name="alumnos_activos"></div>
+      <div><label class="q">Personas que trabajan en el estudio, incluyéndote</label><input type="text" name="cant_personal"></div>
+    </div>
+
+    <div class="field">
+      <label class="q">El espacio donde funciona</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="espacio[]" value="Es propio"><span>Es propio</span></label>
+        <label class="opt"><input type="checkbox" name="espacio[]" value="Es alquilado"><span>Es alquilado</span></label>
+        <label class="opt"><input type="checkbox" name="espacio[]" value="Compartido con otros profesionales"><span>Compartido con otros profesionales</span></label>
+        <label class="opt"><input type="checkbox" name="espacio[]" value="Se alquila por días o franjas"><span>Se alquila por días o franjas</span></label>
+        <label class="opt"><input type="checkbox" name="espacio[]" value="Funciona dentro de otro establecimiento"><span>Dentro de otro establecimiento</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otra modalidad:</span><input type="text" name="espacio_otra"></div>
+    </div>
+
+    <div class="field">
+      <label class="q">¿Qué actividades ofrecés actualmente?</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="actividades[]" value="Pilates reformer grupal"><span>Pilates reformer grupal</span></label>
+        <label class="opt"><input type="checkbox" name="actividades[]" value="Pilates personalizado"><span>Pilates personalizado</span></label>
+        <label class="opt"><input type="checkbox" name="actividades[]" value="Pilates adaptado o terapéutico"><span>Pilates adaptado/terapéutico</span></label>
+        <label class="opt"><input type="checkbox" name="actividades[]" value="Pilates deportivo"><span>Pilates deportivo</span></label>
+        <label class="opt"><input type="checkbox" name="actividades[]" value="Pilates mat"><span>Pilates mat</span></label>
+        <label class="opt"><input type="checkbox" name="actividades[]" value="Entrenamiento funcional"><span>Entrenamiento funcional</span></label>
+        <label class="opt"><input type="checkbox" name="actividades[]" value="Yoga"><span>Yoga</span></label>
+        <label class="opt"><input type="checkbox" name="actividades[]" value="Clases para adultos mayores"><span>Clases para adultos mayores</span></label>
+        <label class="opt"><input type="checkbox" name="actividades[]" value="Rehabilitación o kinesiología"><span>Rehabilitación/kinesiología</span></label>
+        <label class="opt"><input type="checkbox" name="actividades[]" value="Talleres o actividades especiales"><span>Talleres o actividades especiales</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otras:</span><input type="text" name="actividades_otra"></div>
+    </div>
+
+    <div class="field">
+      <label class="q">¿En qué momento sentís que está el estudio?</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="momento_estudio" value="Poniendo todo en marcha"><span>Poniendo todo en marcha</span></label>
+        <label class="opt"><input type="radio" name="momento_estudio" value="Buscando base estable de alumnos"><span>Buscando base estable de alumnos</span></label>
+        <label class="opt"><input type="radio" name="momento_estudio" value="Ya tenemos alumnos, falta ordenar gestión"><span>Falta ordenar la gestión</span></label>
+        <label class="opt"><input type="radio" name="momento_estudio" value="Creciendo, necesitamos organizarnos"><span>Creciendo, necesitamos organizarnos</span></label>
+        <label class="opt"><input type="radio" name="momento_estudio" value="Bastante estable"><span>Bastante estable</span></label>
+        <label class="opt"><input type="radio" name="momento_estudio" value="Revisando decisiones, resultados no esperados"><span>Revisando decisiones</span></label>
+        <label class="opt"><input type="radio" name="momento_estudio" value="No tengo claro en qué etapa estamos"><span>No tengo claro en qué etapa</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otra situación:</span><input type="text" name="momento_otra"></div>
+    </div>
+
+    <div class="field">
+      <label class="q">La cantidad actual de alumnos está</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="cant_alumnos_vs_esperado" value="Muy por debajo"><span>Muy por debajo de lo esperado</span></label>
+        <label class="opt"><input type="radio" name="cant_alumnos_vs_esperado" value="Algo por debajo"><span>Algo por debajo</span></label>
+        <label class="opt"><input type="radio" name="cant_alumnos_vs_esperado" value="Cerca de lo esperado"><span>Cerca de lo esperado</span></label>
+        <label class="opt"><input type="radio" name="cant_alumnos_vs_esperado" value="Por encima"><span>Por encima de lo esperado</span></label>
+        <label class="opt"><input type="radio" name="cant_alumnos_vs_esperado" value="No había definido cantidad esperada"><span>No había definido una cantidad</span></label>
+      </div>
+    </div>
+
+    <div class="field cols2">
+      <div><label class="q">Horarios que mejor funcionan</label><textarea name="horarios_mejores"></textarea></div>
+      <div><label class="q">Horarios que más cuesta completar</label><textarea name="horarios_dificiles"></textarea></div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">02</span><h2>Cómo empezó todo</h2></div>
+
+    <div class="field">
+      <label class="q">¿Qué te llevó a abrir tu estudio? (podés marcar más de una)</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="motivo_apertura[]" value="Quería un espacio propio"><span>Espacio propio</span></label>
+        <label class="opt"><input type="checkbox" name="motivo_apertura[]" value="Mayor independencia laboral"><span>Mayor independencia laboral</span></label>
+        <label class="opt"><input type="checkbox" name="motivo_apertura[]" value="Mejorar mis ingresos"><span>Mejorar mis ingresos</span></label>
+        <label class="opt"><input type="checkbox" name="motivo_apertura[]" value="Propuesta personal"><span>Trabajar con propuesta personal</span></label>
+        <label class="opt"><input type="checkbox" name="motivo_apertura[]" value="Oportunidad en la zona"><span>Vi una oportunidad en la zona</span></label>
+        <label class="opt"><input type="checkbox" name="motivo_apertura[]" value="Ya tenía alumnos"><span>Ya tenía alumnos y necesitaba espacio</span></label>
+        <label class="opt"><input type="checkbox" name="motivo_apertura[]" value="Cambiar situación profesional"><span>Cambiar mi situación profesional</span></label>
+        <label class="opt"><input type="checkbox" name="motivo_apertura[]" value="Asociarme con otra persona"><span>Surgió posibilidad de asociarme</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otro motivo:</span><input type="text" name="motivo_apertura_otro"></div>
+    </div>
+
+    <div class="field">
+      <label class="q">Antes de abrir, ¿qué llegaste a preparar?</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="preparacion[]" value="Presupuesto inicial"><span>Presupuesto inicial</span></label>
+        <label class="opt"><input type="checkbox" name="preparacion[]" value="Cálculo de gastos mensuales"><span>Cálculo de gastos mensuales</span></label>
+        <label class="opt"><input type="checkbox" name="preparacion[]" value="Comparación de precios de otros estudios"><span>Comparación de precios</span></label>
+        <label class="opt"><input type="checkbox" name="preparacion[]" value="Estimación de alumnos necesarios"><span>Estimación de alumnos necesarios</span></label>
+        <label class="opt"><input type="checkbox" name="preparacion[]" value="Recorrida o análisis de la zona"><span>Análisis de la zona</span></label>
+        <label class="opt"><input type="checkbox" name="preparacion[]" value="Plan para comunicar la apertura"><span>Plan de comunicación</span></label>
+        <label class="opt"><input type="checkbox" name="preparacion[]" value="Consulta con contador"><span>Consulta con contador</span></label>
+        <label class="opt"><input type="checkbox" name="preparacion[]" value="Consultas sobre habilitación"><span>Consultas sobre habilitación</span></label>
+        <label class="opt"><input type="checkbox" name="preparacion[]" value="Conversaciones con otras dueñas"><span>Conversaciones con otras dueñas</span></label>
+        <label class="opt"><input type="checkbox" name="preparacion[]" value="Sin planificación formal"><span>Sin planificación formal</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otras acciones:</span><input type="text" name="preparacion_otra"></div>
+    </div>
+
+    <div class="field cols2">
+      <div><label class="q">Algo más sencillo de lo que imaginaba</label><textarea name="mas_sencillo"></textarea></div>
+      <div><label class="q">Algo más difícil de lo que imaginaba</label><textarea name="mas_dificil"></textarea></div>
+    </div>
+    <div class="field cols2">
+      <div><label class="q">Un gasto o situación no prevista</label><textarea name="no_previsto"></textarea></div>
+      <div><label class="q">Una decisión que hoy tomarías de otra manera</label><textarea name="decision_distinta"></textarea></div>
+    </div>
+    <div class="field"><label class="q">Algo que volverías a hacer exactamente igual</label><textarea name="haria_igual"></textarea></div>
+  </section>
+
+  <!-- 03 -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">03</span><h2>Cómo estás viviendo esta etapa</h2></div>
+    <p class="section-note">Tener un estudio puede ser gratificante, pero también traer cansancio y dudas.</p>
+
+    <div class="field"><label class="q">Lo que más disfruto de tener mi estudio</label><textarea name="disfruto"></textarea></div>
+    <div class="field"><label class="q">Lo que más me preocupa</label><textarea name="preocupa"></textarea></div>
+    <div class="field"><label class="q">Lo que más me cansa o desgasta</label><textarea name="desgasta"></textarea></div>
+    <div class="field"><label class="q">Lo que más orgullo me da</label><textarea name="orgullo"></textarea></div>
+
+    <div class="field">
+      <label class="q">Hoy siento que soy principalmente</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="rol_principal" value="Profesora"><span>Profesora</span></label>
+        <label class="opt"><input type="radio" name="rol_principal" value="Administradora"><span>Administradora</span></label>
+        <label class="opt"><input type="radio" name="rol_principal" value="Vendedora"><span>Vendedora</span></label>
+        <label class="opt"><input type="radio" name="rol_principal" value="Coordinadora del equipo"><span>Coordinadora del equipo</span></label>
+        <label class="opt"><input type="radio" name="rol_principal" value="Directora del estudio"><span>Directora del estudio</span></label>
+        <label class="opt"><input type="radio" name="rol_principal" value="Un poco de todo"><span>Un poco de todo</span></label>
+        <label class="opt"><input type="radio" name="rol_principal" value="Todavía buscando mi lugar"><span>Todavía buscando mi lugar</span></label>
+      </div>
+    </div>
+
+    <div class="field cols2">
+      <div><label class="q">El rol que más disfruto</label><input type="text" name="rol_disfruto"></div>
+      <div><label class="q">El rol que más me cuesta</label><input type="text" name="rol_cuesta"></div>
+    </div>
+
+    <div class="field">
+      <label class="q">¿Cuánto sentís actualmente?</label>
+      <table class="grid">
+        <tr><th></th><th>Muy poco</th><th>Poco</th><th>Intermedio</th><th>Bastante</th><th>Mucho</th></tr>
+        
+        <tr><td>Estrés por la gestión</td>
+          <td><input type="radio" name="estres_gestion" value="Muy poco"></td>
+          <td><input type="radio" name="estres_gestion" value="Poco"></td>
+          <td><input type="radio" name="estres_gestion" value="Intermedio"></td>
+          <td><input type="radio" name="estres_gestion" value="Bastante"></td>
+          <td><input type="radio" name="estres_gestion" value="Mucho"></td></tr>
+        <tr><td>Preocupación económica</td>
+          <td><input type="radio" name="preocupacion_economica" value="Muy poco"></td>
+          <td><input type="radio" name="preocupacion_economica" value="Poco"></td>
+          <td><input type="radio" name="preocupacion_economica" value="Intermedio"></td>
+          <td><input type="radio" name="preocupacion_economica" value="Bastante"></td>
+          <td><input type="radio" name="preocupacion_economica" value="Mucho"></td></tr>
+        <tr><td>Cansancio personal</td>
+          <td><input type="radio" name="cansancio_personal" value="Muy poco"></td>
+          <td><input type="radio" name="cansancio_personal" value="Poco"></td>
+          <td><input type="radio" name="cansancio_personal" value="Intermedio"></td>
+          <td><input type="radio" name="cansancio_personal" value="Bastante"></td>
+          <td><input type="radio" name="cansancio_personal" value="Mucho"></td></tr>
+        <tr><td>Sensación de desorganización</td>
+          <td><input type="radio" name="desorganizacion" value="Muy poco"></td>
+          <td><input type="radio" name="desorganizacion" value="Poco"></td>
+          <td><input type="radio" name="desorganizacion" value="Intermedio"></td>
+          <td><input type="radio" name="desorganizacion" value="Bastante"></td>
+          <td><input type="radio" name="desorganizacion" value="Mucho"></td></tr>
+        <tr><td>Soledad al tomar decisiones</td>
+          <td><input type="radio" name="soledad_decisiones" value="Muy poco"></td>
+          <td><input type="radio" name="soledad_decisiones" value="Poco"></td>
+          <td><input type="radio" name="soledad_decisiones" value="Intermedio"></td>
+          <td><input type="radio" name="soledad_decisiones" value="Bastante"></td>
+          <td><input type="radio" name="soledad_decisiones" value="Mucho"></td></tr>
+        <tr><td>Satisfacción con lo logrado</td>
+          <td><input type="radio" name="satisfaccion_logrado" value="Muy poco"></td>
+          <td><input type="radio" name="satisfaccion_logrado" value="Poco"></td>
+          <td><input type="radio" name="satisfaccion_logrado" value="Intermedio"></td>
+          <td><input type="radio" name="satisfaccion_logrado" value="Bastante"></td>
+          <td><input type="radio" name="satisfaccion_logrado" value="Mucho"></td></tr>
+        <tr><td>Entusiasmo por seguir creciendo</td>
+          <td><input type="radio" name="entusiasmo_crecer" value="Muy poco"></td>
+          <td><input type="radio" name="entusiasmo_crecer" value="Poco"></td>
+          <td><input type="radio" name="entusiasmo_crecer" value="Intermedio"></td>
+          <td><input type="radio" name="entusiasmo_crecer" value="Bastante"></td>
+          <td><input type="radio" name="entusiasmo_crecer" value="Mucho"></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">04</span><h2>Lo que hoy necesita más atención</h2></div>
+
+    <div class="field">
+      <label class="q">¿Qué temas ocupan hoy tu cabeza? <span class="hint">Marcá hasta cinco</span></label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="temas[]" value="Conseguir nuevos alumnos"><span>Conseguir nuevos alumnos</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Mantener alumnos actuales"><span>Mantener alumnos actuales</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Completar horarios vacíos"><span>Completar horarios vacíos</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Cubrir gastos mensuales"><span>Cubrir gastos mensuales</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Mejorar ingresos"><span>Mejorar ingresos</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Saber si el estudio es rentable"><span>Saber si es rentable</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Definir o actualizar precios"><span>Definir/actualizar precios</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Ordenar pagos y cobranzas"><span>Ordenar pagos y cobranzas</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Organizar turnos y recuperaciones"><span>Turnos y recuperaciones</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Encontrar buenas profesoras"><span>Encontrar buenas profesoras</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Conseguir reemplazos"><span>Conseguir reemplazos</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Coordinar mejor al equipo"><span>Coordinar al equipo</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Tener tiempo para administrar"><span>Tiempo para administrar</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Delegar tareas"><span>Delegar tareas</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Incorporar tecnología"><span>Incorporar tecnología</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Mejorar el espacio"><span>Mejorar el espacio</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Comprar o mantener equipamiento"><span>Comprar/mantener equipamiento</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Ordenar temas contables o legales"><span>Temas contables/legales</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Diferenciar el estudio"><span>Diferenciar el estudio</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Comunicar mejor lo que ofrecemos"><span>Comunicar mejor la propuesta</span></label>
+        <label class="opt"><input type="checkbox" name="temas[]" value="Decisión importante postergada"><span>Decisión importante postergada</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otro tema:</span><input type="text" name="temas_otro"></div>
+    </div>
+
+    <div class="field"><label class="q">Primera prioridad</label><input type="text" name="prioridad_1"></div>
+    <div class="field"><label class="q">Segunda prioridad</label><input type="text" name="prioridad_2"></div>
+    <div class="field"><label class="q">Tercera prioridad</label><input type="text" name="prioridad_3"></div>
+  </section>
+
+  <!-- 05 -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">05</span><h2>Miremos de cerca tu principal preocupación</h2></div>
+    <p class="section-note">Retomá la prioridad que colocaste en primer lugar.</p>
+
+    <div class="field"><label class="q">Mi principal preocupación hoy es</label><textarea name="preocupacion_principal"></textarea></div>
+    <div class="field"><label class="q">¿Qué está pasando concretamente?</label><textarea name="que_pasa_concreto"></textarea></div>
+
+    <div class="field">
+      <label class="q">¿Desde cuándo sucede?</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="desde_cuando" value="Desde que abrimos"><span>Desde que abrimos</span></label>
+        <label class="opt"><input type="radio" name="desde_cuando" value="Desde hace pocos meses"><span>Desde hace pocos meses</span></label>
+        <label class="opt"><input type="radio" name="desde_cuando" value="Comenzó recientemente"><span>Comenzó recientemente</span></label>
+        <label class="opt"><input type="radio" name="desde_cuando" value="Aparece y desaparece según la época"><span>Aparece y desaparece</span></label>
+        <label class="opt"><input type="radio" name="desde_cuando" value="No podría precisar"><span>No podría precisar</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">¿Qué consecuencias tiene? (podés marcar varias)</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="consecuencias[]" value="Pérdida o menor ingreso de dinero"><span>Pérdida de ingresos</span></label>
+        <label class="opt"><input type="checkbox" name="consecuencias[]" value="Pérdida de tiempo"><span>Pérdida de tiempo</span></label>
+        <label class="opt"><input type="checkbox" name="consecuencias[]" value="Sobrecarga personal"><span>Sobrecarga personal</span></label>
+        <label class="opt"><input type="checkbox" name="consecuencias[]" value="Preocupación o ansiedad"><span>Preocupación o ansiedad</span></label>
+        <label class="opt"><input type="checkbox" name="consecuencias[]" value="Conflictos con alumnos"><span>Conflictos con alumnos</span></label>
+        <label class="opt"><input type="checkbox" name="consecuencias[]" value="Conflictos con el equipo"><span>Conflictos con el equipo</span></label>
+        <label class="opt"><input type="checkbox" name="consecuencias[]" value="Desorganización"><span>Desorganización</span></label>
+        <label class="opt"><input type="checkbox" name="consecuencias[]" value="Dificultad para crecer"><span>Dificultad para crecer</span></label>
+        <label class="opt"><input type="checkbox" name="consecuencias[]" value="Riesgo para el funcionamiento"><span>Riesgo para el funcionamiento</span></label>
+        <label class="opt"><input type="checkbox" name="consecuencias[]" value="Postergación de otros proyectos"><span>Postergación de proyectos</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otra:</span><input type="text" name="consecuencias_otra"></div>
+    </div>
+
+    <div class="field"><label class="q">¿Qué intentaste hacer hasta ahora para resolverlo?</label><textarea name="intentos_resolver"></textarea></div>
+
+    <div class="field">
+      <label class="q">¿Qué resultado obtuviste?</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="resultado_intento" value="Mejoró bastante"><span>Mejoró bastante</span></label>
+        <label class="opt"><input type="radio" name="resultado_intento" value="Mejoró un poco"><span>Mejoró un poco</span></label>
+        <label class="opt"><input type="radio" name="resultado_intento" value="Funcionó un tiempo"><span>Funcionó un tiempo</span></label>
+        <label class="opt"><input type="radio" name="resultado_intento" value="Sin cambios importantes"><span>Sin cambios importantes</span></label>
+        <label class="opt"><input type="radio" name="resultado_intento" value="Generó un problema diferente"><span>Generó otro problema</span></label>
+        <label class="opt"><input type="radio" name="resultado_intento" value="Todavía no intenté resolverlo"><span>Todavía no lo intenté</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otro:</span><input type="text" name="resultado_intento_otro"></div>
+    </div>
+
+    <div class="field"><label class="q">Si en 6 meses este problema continuara igual, ¿qué podría pasar?</label><textarea name="proyeccion_6meses"></textarea></div>
+
+    <div class="field">
+      <label class="q">Resolver este problema me produciría principalmente</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="beneficio_resolver" value="Mayor tranquilidad"><span>Mayor tranquilidad</span></label>
+        <label class="opt"><input type="radio" name="beneficio_resolver" value="Más ingresos"><span>Más ingresos</span></label>
+        <label class="opt"><input type="radio" name="beneficio_resolver" value="Menos trabajo"><span>Menos trabajo</span></label>
+        <label class="opt"><input type="radio" name="beneficio_resolver" value="Mayor orden"><span>Mayor orden</span></label>
+        <label class="opt"><input type="radio" name="beneficio_resolver" value="Más tiempo personal"><span>Más tiempo personal</span></label>
+        <label class="opt"><input type="radio" name="beneficio_resolver" value="Mejores vínculos con alumnos"><span>Mejores vínculos con alumnos</span></label>
+        <label class="opt"><input type="radio" name="beneficio_resolver" value="Mejor funcionamiento del equipo"><span>Mejor equipo</span></label>
+        <label class="opt"><input type="radio" name="beneficio_resolver" value="Posibilidad de crecer"><span>Posibilidad de crecer</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otra mejora:</span><input type="text" name="beneficio_resolver_otro"></div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">06</span><h2>Alumnos, consultas y permanencia</h2></div>
+
+    <div class="field">
+      <label class="q">Edad predominante</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="edad_predominante" value="Menores de 30"><span>Menores de 30</span></label>
+        <label class="opt"><input type="radio" name="edad_predominante" value="Entre 30 y 45"><span>Entre 30 y 45</span></label>
+        <label class="opt"><input type="radio" name="edad_predominante" value="Entre 46 y 60"><span>Entre 46 y 60</span></label>
+        <label class="opt"><input type="radio" name="edad_predominante" value="Mayores de 60"><span>Mayores de 60</span></label>
+        <label class="opt"><input type="radio" name="edad_predominante" value="Edades muy variadas"><span>Muy variadas</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">Principal motivo por el que llegan</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="motivo_llegada" value="Bienestar y actividad física"><span>Bienestar y actividad física</span></label>
+        <label class="opt"><input type="radio" name="motivo_llegada" value="Dolor o recomendación médica"><span>Dolor o recomendación médica</span></label>
+        <label class="opt"><input type="radio" name="motivo_llegada" value="Mejora postural"><span>Mejora postural</span></label>
+        <label class="opt"><input type="radio" name="motivo_llegada" value="Recuperación de una lesión"><span>Recuperación de lesión</span></label>
+        <label class="opt"><input type="radio" name="motivo_llegada" value="Entrenamiento deportivo"><span>Entrenamiento deportivo</span></label>
+        <label class="opt"><input type="radio" name="motivo_llegada" value="Descenso de peso"><span>Descenso de peso</span></label>
+        <label class="opt"><input type="radio" name="motivo_llegada" value="Bienestar emocional y socialización"><span>Bienestar emocional</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otro:</span><input type="text" name="motivo_llegada_otro"></div>
+    </div>
+
+    <div class="field">
+      <label class="q">¿Por qué pensás que eligen tu estudio? <span class="hint">Marcá hasta tres</span></label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="por_que_eligen[]" value="Cercanía"><span>Cercanía</span></label>
+        <label class="opt"><input type="checkbox" name="por_que_eligen[]" value="Precio"><span>Precio</span></label>
+        <label class="opt"><input type="checkbox" name="por_que_eligen[]" value="Atención personalizada"><span>Atención personalizada</span></label>
+        <label class="opt"><input type="checkbox" name="por_que_eligen[]" value="Grupos reducidos"><span>Grupos reducidos</span></label>
+        <label class="opt"><input type="checkbox" name="por_que_eligen[]" value="Calidad de las clases"><span>Calidad de las clases</span></label>
+        <label class="opt"><input type="checkbox" name="por_que_eligen[]" value="Trato humano"><span>Trato humano</span></label>
+        <label class="opt"><input type="checkbox" name="por_que_eligen[]" value="Especialización"><span>Especialización</span></label>
+        <label class="opt"><input type="checkbox" name="por_que_eligen[]" value="Variedad de horarios"><span>Variedad de horarios</span></label>
+        <label class="opt"><input type="checkbox" name="por_que_eligen[]" value="Recomendación de otras personas"><span>Recomendación</span></label>
+        <label class="opt"><input type="checkbox" name="por_que_eligen[]" value="No tengo claro por qué"><span>No tengo claro por qué</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otro:</span><input type="text" name="por_que_eligen_otro"></div>
+    </div>
+
+    <div class="field"><label class="q">En pocas palabras, mi estudio se diferencia por</label><textarea name="diferenciacion"></textarea></div>
+
+    <div class="field">
+      <label class="q">¿Cómo llegan las consultas? <span class="hint">Marcá las tres fuentes principales</span></label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="fuente_consultas[]" value="Recomendación de alumnos"><span>Recomendación de alumnos</span></label>
+        <label class="opt"><input type="checkbox" name="fuente_consultas[]" value="Instagram"><span>Instagram</span></label>
+        <label class="opt"><input type="checkbox" name="fuente_consultas[]" value="Facebook"><span>Facebook</span></label>
+        <label class="opt"><input type="checkbox" name="fuente_consultas[]" value="Google o Google Maps"><span>Google / Maps</span></label>
+        <label class="opt"><input type="checkbox" name="fuente_consultas[]" value="WhatsApp"><span>WhatsApp</span></label>
+        <label class="opt"><input type="checkbox" name="fuente_consultas[]" value="Fachada o cartelería"><span>Fachada o cartelería</span></label>
+        <label class="opt"><input type="checkbox" name="fuente_consultas[]" value="Personas que pasan por el lugar"><span>Personas que pasan</span></label>
+        <label class="opt"><input type="checkbox" name="fuente_consultas[]" value="Médicos o kinesiólogos"><span>Médicos/kinesiólogos</span></label>
+        <label class="opt"><input type="checkbox" name="fuente_consultas[]" value="Otros profesionales"><span>Otros profesionales</span></label>
+        <label class="opt"><input type="checkbox" name="fuente_consultas[]" value="Publicidad paga"><span>Publicidad paga</span></label>
+        <label class="opt"><input type="checkbox" name="fuente_consultas[]" value="Promociones"><span>Promociones</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otro medio:</span><input type="text" name="fuente_consultas_otra"></div>
+    </div>
+
+    <div class="field">
+      <label class="q">¿Qué sucede después de una consulta?</label>
+      <table class="grid">
+        <tr><th></th><th>Siempre</th><th>A veces</th><th>No</th></tr>
+        <tr><td>Preguntamos qué necesita la persona</td>
+          <td><input type="radio" name="preguntamos_necesidad" value="Siempre"></td>
+          <td><input type="radio" name="preguntamos_necesidad" value="A veces"></td>
+          <td><input type="radio" name="preguntamos_necesidad" value="No"></td></tr>
+        <tr><td>Registramos de dónde llegó</td>
+          <td><input type="radio" name="registramos_origen" value="Siempre"></td>
+          <td><input type="radio" name="registramos_origen" value="A veces"></td>
+          <td><input type="radio" name="registramos_origen" value="No"></td></tr>
+        <tr><td>Hacemos seguimiento si no se anota</td>
+          <td><input type="radio" name="seguimiento_no_anota" value="Siempre"></td>
+          <td><input type="radio" name="seguimiento_no_anota" value="A veces"></td>
+          <td><input type="radio" name="seguimiento_no_anota" value="No"></td></tr>
+        <tr><td>Sabemos por qué decidió no inscribirse</td>
+          <td><input type="radio" name="sabemos_no_inscribe" value="Siempre"></td>
+          <td><input type="radio" name="sabemos_no_inscribe" value="A veces"></td>
+          <td><input type="radio" name="sabemos_no_inscribe" value="No"></td></tr>
+        <tr><td>Hacemos entrevista o evaluación inicial</td>
+          <td><input type="radio" name="entrevista_inicial" value="Siempre"></td>
+          <td><input type="radio" name="entrevista_inicial" value="A veces"></td>
+          <td><input type="radio" name="entrevista_inicial" value="No"></td></tr>
+        <tr><td>Tenemos mensajes preparados para responder</td>
+          <td><input type="radio" name="mensajes_preparados" value="Siempre"></td>
+          <td><input type="radio" name="mensajes_preparados" value="A veces"></td>
+          <td><input type="radio" name="mensajes_preparados" value="No"></td></tr>
+      </table>
+    </div>
+
+    <div class="field">
+      <label class="q">Cuando un alumno deja de asistir</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="deja_asistir" value="Generalmente sabemos qué pasó"><span>Generalmente sabemos</span></label>
+        <label class="opt"><input type="radio" name="deja_asistir" value="Algunas veces sabemos"><span>Algunas veces sabemos</span></label>
+        <label class="opt"><input type="radio" name="deja_asistir" value="Rara vez conocemos el motivo"><span>Rara vez conocemos</span></label>
+        <label class="opt"><input type="radio" name="deja_asistir" value="No llevamos registro"><span>No llevamos registro</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">Actualmente hacemos</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="acciones_retencion[]" value="Seguimiento de ausencias"><span>Seguimiento de ausencias</span></label>
+        <label class="opt"><input type="checkbox" name="acciones_retencion[]" value="Mensajes a alumnos que dejaron de venir"><span>Mensajes a quienes dejaron</span></label>
+        <label class="opt"><input type="checkbox" name="acciones_retencion[]" value="Registro de bajas"><span>Registro de bajas</span></label>
+        <label class="opt"><input type="checkbox" name="acciones_retencion[]" value="Evaluaciones de progreso"><span>Evaluaciones de progreso</span></label>
+        <label class="opt"><input type="checkbox" name="acciones_retencion[]" value="Encuestas o conversaciones de satisfacción"><span>Encuestas de satisfacción</span></label>
+        <label class="opt"><input type="checkbox" name="acciones_retencion[]" value="Pedidos de reseñas o recomendaciones"><span>Pedidos de reseñas</span></label>
+        <label class="opt"><input type="checkbox" name="acciones_retencion[]" value="Ninguna"><span>Ninguna de estas</span></label>
+      </div>
+    </div>
+
+    <div class="field"><label class="q">El motivo de abandono que más se repite</label><textarea name="motivo_abandono"></textarea></div>
+  </section>
+
+  <!-- 07 -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">07</span><h2>Los números del estudio</h2></div>
+    <p class="section-note">No hace falta escribir cifras exactas: la idea es saber qué información tenés disponible.</p>
+
+    <div class="field">
+      <label class="q">Hoy conozco...</label>
+      <table class="grid">
+        <tr><th></th><th>Sí</th><th>Aprox.</th><th>No</th></tr>
+        <tr><td>Los gastos fijos mensuales</td>
+          <td><input type="radio" name="gastos_fijos" value="Sí"></td><td><input type="radio" name="gastos_fijos" value="Aproximadamente"></td><td><input type="radio" name="gastos_fijos" value="No"></td></tr>
+        <tr><td>Los gastos variables</td>
+          <td><input type="radio" name="gastos_variables" value="Sí"></td><td><input type="radio" name="gastos_variables" value="Aproximadamente"></td><td><input type="radio" name="gastos_variables" value="No"></td></tr>
+        <tr><td>Cuánto cuesta mantener el estudio abierto</td>
+          <td><input type="radio" name="costo_mantener" value="Sí"></td><td><input type="radio" name="costo_mantener" value="Aproximadamente"></td><td><input type="radio" name="costo_mantener" value="No"></td></tr>
+        <tr><td>Cuántos alumnos necesito para cubrir gastos</td>
+          <td><input type="radio" name="alumnos_break_even" value="Sí"></td><td><input type="radio" name="alumnos_break_even" value="Aproximadamente"></td><td><input type="radio" name="alumnos_break_even" value="No"></td></tr>
+        <tr><td>Qué horarios dejan ganancia</td>
+          <td><input type="radio" name="horarios_ganancia" value="Sí"></td><td><input type="radio" name="horarios_ganancia" value="Aproximadamente"></td><td><input type="radio" name="horarios_ganancia" value="No"></td></tr>
+        <tr><td>Qué horarios pierden dinero</td>
+          <td><input type="radio" name="horarios_perdida" value="Sí"></td><td><input type="radio" name="horarios_perdida" value="Aproximadamente"></td><td><input type="radio" name="horarios_perdida" value="No"></td></tr>
+        <tr><td>Qué servicio es más rentable</td>
+          <td><input type="radio" name="servicio_rentable" value="Sí"></td><td><input type="radio" name="servicio_rentable" value="Aproximadamente"></td><td><input type="radio" name="servicio_rentable" value="No"></td></tr>
+        <tr><td>Cuánto deja realmente el estudio por mes</td>
+          <td><input type="radio" name="ganancia_mensual" value="Sí"></td><td><input type="radio" name="ganancia_mensual" value="Aproximadamente"></td><td><input type="radio" name="ganancia_mensual" value="No"></td></tr>
+      </table>
+    </div>
+
+    <div class="field">
+      <label class="q">¿Qué tan clara tenés la relación entre alumnos, precios, costos y ganancia?</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="claridad_numeros" value="Muy clara"><span>Muy clara</span></label>
+        <label class="opt"><input type="radio" name="claridad_numeros" value="Bastante clara"><span>Bastante clara</span></label>
+        <label class="opt"><input type="radio" name="claridad_numeros" value="Idea general"><span>Idea general</span></label>
+        <label class="opt"><input type="radio" name="claridad_numeros" value="Poco clara"><span>Poco clara</span></label>
+        <label class="opt"><input type="radio" name="claridad_numeros" value="No la tengo clara"><span>No la tengo clara</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">El estudio actualmente</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="situacion_economica" value="No cubre todos los gastos"><span>No cubre todos los gastos</span></label>
+        <label class="opt"><input type="radio" name="situacion_economica" value="Cubre gastos, poca o ninguna ganancia"><span>Cubre gastos, poca ganancia</span></label>
+        <label class="opt"><input type="radio" name="situacion_economica" value="Deja ganancia pequeña"><span>Ganancia pequeña</span></label>
+        <label class="opt"><input type="radio" name="situacion_economica" value="Deja ganancia adecuada"><span>Ganancia adecuada</span></label>
+        <label class="opt"><input type="radio" name="situacion_economica" value="Depende mucho del mes"><span>Depende del mes</span></label>
+        <label class="opt"><input type="radio" name="situacion_economica" value="No lo tengo medido"><span>No lo tengo medido</span></label>
+        <label class="opt"><input type="radio" name="situacion_economica" value="Prefiero conversarlo personalmente"><span>Prefiero conversarlo</span></label>
+      </div>
+    </div>
+
+    <div class="field cols2">
+      <div>
+        <label class="q">¿Hay horarios con pocos alumnos que se mantienen?</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="horarios_pocos_alumnos" value="Sí"><span>Sí</span></label>
+          <label class="opt"><input type="radio" name="horarios_pocos_alumnos" value="No"><span>No</span></label>
+          <label class="opt"><input type="radio" name="horarios_pocos_alumnos" value="No estoy segura"><span>No estoy segura</span></label>
+        </div>
+      </div>
+      <div>
+        <label class="q">¿Hay horarios llenos con ganancia real desconocida?</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="horarios_llenos_ganancia" value="Sí"><span>Sí</span></label>
+          <label class="opt"><input type="radio" name="horarios_llenos_ganancia" value="No"><span>No</span></label>
+          <label class="opt"><input type="radio" name="horarios_llenos_ganancia" value="No estoy segura"><span>No estoy segura</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="field"><label class="q">El horario que más dudas me genera</label><input type="text" name="horario_dudoso"></div>
+
+    <div class="field">
+      <label class="q">Organización del dinero</label>
+      <table class="grid">
+        <tr><th></th><th>Sí</th><th>A veces</th><th>No</th></tr>
+        <tr><td>Separo el dinero personal del estudio</td>
+          <td><input type="radio" name="separo_dinero" value="Sí"></td><td><input type="radio" name="separo_dinero" value="A veces"></td><td><input type="radio" name="separo_dinero" value="No"></td></tr>
+        <tr><td>Reservo dinero para impuestos</td>
+          <td><input type="radio" name="reservo_impuestos" value="Sí"></td><td><input type="radio" name="reservo_impuestos" value="A veces"></td><td><input type="radio" name="reservo_impuestos" value="No"></td></tr>
+        <tr><td>Tengo definido cuánto retiro para mí</td>
+          <td><input type="radio" name="retiro_definido" value="Sí"></td><td><input type="radio" name="retiro_definido" value="A veces"></td><td><input type="radio" name="retiro_definido" value="No"></td></tr>
+        <tr><td>Reservo dinero para emergencias</td>
+          <td><input type="radio" name="reservo_emergencias" value="Sí"></td><td><input type="radio" name="reservo_emergencias" value="A veces"></td><td><input type="radio" name="reservo_emergencias" value="No"></td></tr>
+        <tr><td>Reservo dinero para mejoras o inversiones</td>
+          <td><input type="radio" name="reservo_mejoras" value="Sí"></td><td><input type="radio" name="reservo_mejoras" value="A veces"></td><td><input type="radio" name="reservo_mejoras" value="No"></td></tr>
+        <tr><td>Reviso mensualmente los resultados</td>
+          <td><input type="radio" name="reviso_mensual" value="Sí"></td><td><input type="radio" name="reviso_mensual" value="A veces"></td><td><input type="radio" name="reviso_mensual" value="No"></td></tr>
+      </table>
+    </div>
+
+    <div class="field">
+      <label class="q">Mis precios se definieron principalmente según</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="criterio_precios" value="Precios de otros estudios"><span>Precios de otros estudios</span></label>
+        <label class="opt"><input type="radio" name="criterio_precios" value="Costos del negocio"><span>Costos del negocio</span></label>
+        <label class="opt"><input type="radio" name="criterio_precios" value="Lo que pueden pagar en la zona"><span>Lo que pagan en la zona</span></label>
+        <label class="opt"><input type="radio" name="criterio_precios" value="Calidad y tipo de atención"><span>Calidad y tipo de atención</span></label>
+        <label class="opt"><input type="radio" name="criterio_precios" value="Combinación de criterios"><span>Combinación de criterios</span></label>
+        <label class="opt"><input type="radio" name="criterio_precios" value="Sin cálculo formal"><span>Sin cálculo formal</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label class="q">Actualmente siento que mis precios son</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="nivel_precios" value="Bajos"><span>Bajos</span></label>
+        <label class="opt"><input type="radio" name="nivel_precios" value="Adecuados"><span>Adecuados</span></label>
+        <label class="opt"><input type="radio" name="nivel_precios" value="Altos"><span>Altos</span></label>
+        <label class="opt"><input type="radio" name="nivel_precios" value="No estoy segura"><span>No estoy segura</span></label>
+      </div>
+    </div>
+
+    <div class="field cols2">
+      <div><label class="q">Una decisión económica que vengo postergando</label><textarea name="decision_economica_postergada"></textarea></div>
+      <div><label class="q">Para tomarla con seguridad necesitaría saber</label><textarea name="necesito_saber"></textarea></div>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">08</span><h2>Todo lo que hoy depende de vos</h2></div>
+
+    <div class="field">
+      <label class="q">¿Qué tareas hacés personalmente?</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="tareas_personales[]" value="Dar clases"><span>Dar clases</span></label>
+        <label class="opt"><input type="checkbox" name="tareas_personales[]" value="Responder consultas"><span>Responder consultas</span></label>
+        <label class="opt"><input type="checkbox" name="tareas_personales[]" value="Organizar turnos"><span>Organizar turnos</span></label>
+        <label class="opt"><input type="checkbox" name="tareas_personales[]" value="Controlar pagos"><span>Controlar pagos</span></label>
+        <label class="opt"><input type="checkbox" name="tareas_personales[]" value="Reclamar deudas"><span>Reclamar deudas</span></label>
+        <label class="opt"><input type="checkbox" name="tareas_personales[]" value="Realizar facturación"><span>Realizar facturación</span></label>
+        <label class="opt"><input type="checkbox" name="tareas_personales[]" value="Comprar insumos"><span>Comprar insumos</span></label>
+        <label class="opt"><input type="checkbox" name="tareas_personales[]" value="Manejar redes sociales"><span>Manejar redes sociales</span></label>
+        <label class="opt"><input type="checkbox" name="tareas_personales[]" value="Seleccionar profesoras"><span>Seleccionar profesoras</span></label>
+        <label class="opt"><input type="checkbox" name="tareas_personales[]" value="Buscar reemplazos"><span>Buscar reemplazos</span></label>
+        <label class="opt"><input type="checkbox" name="tareas_personales[]" value="Coordinar al equipo"><span>Coordinar al equipo</span></label>
+        <label class="opt"><input type="checkbox" name="tareas_personales[]" value="Limpiar u ordenar el espacio"><span>Limpiar/ordenar espacio</span></label>
+        <label class="opt"><input type="checkbox" name="tareas_personales[]" value="Organizar reparaciones"><span>Organizar reparaciones</span></label>
+        <label class="opt"><input type="checkbox" name="tareas_personales[]" value="Resolver reclamos"><span>Resolver reclamos</span></label>
+        <label class="opt"><input type="checkbox" name="tareas_personales[]" value="Pensar promociones o actividades"><span>Pensar promociones</span></label>
+        <label class="opt"><input type="checkbox" name="tareas_personales[]" value="Llevar registros administrativos"><span>Registros administrativos</span></label>
+      </div>
+    </div>
+
+    <div class="field cols2">
+      <div><label class="q">La tarea que más tiempo me consume</label><input type="text" name="tarea_mas_tiempo"></div>
+      <div><label class="q">La tarea que más me cuesta hacer</label><input type="text" name="tarea_mas_cuesta"></div>
+    </div>
+    <div class="field"><label class="q">La primera tarea que me gustaría ordenar, simplificar o delegar</label><input type="text" name="tarea_delegar"></div>
+
+    <div class="field">
+      <label class="q">Si tuvieras que ausentarte dos semanas, el estudio</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="ausencia_dos_semanas" value="Funcionaría normalmente"><span>Funcionaría normalmente</span></label>
+        <label class="opt"><input type="radio" name="ausencia_dos_semanas" value="Funcionaría con dificultades"><span>Con algunas dificultades</span></label>
+        <label class="opt"><input type="radio" name="ausencia_dos_semanas" value="Tendría que reducir actividades"><span>Reduciría actividades</span></label>
+        <label class="opt"><input type="radio" name="ausencia_dos_semanas" value="Difícilmente podría funcionar"><span>Difícilmente funcionaría</span></label>
+        <label class="opt"><input type="radio" name="ausencia_dos_semanas" value="No podría funcionar"><span>No podría funcionar</span></label>
+      </div>
+    </div>
+    <div class="field"><label class="q">¿Qué tareas deberían dejar de depender solamente de vos?</label><textarea name="tareas_no_depender"></textarea></div>
+  </section>
+
+  <!-- 09 -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">09</span><h2>El equipo de trabajo</h2></div>
+
+    <div class="field">
+      <label class="q">Hoy el estudio cuenta con</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="equipo_actual[]" value="Solo trabajo yo"><span>Solo trabajo yo</span></label>
+        <label class="opt"><input type="checkbox" name="equipo_actual[]" value="Profesoras o profesores"><span>Profesoras/es</span></label>
+        <label class="opt"><input type="checkbox" name="equipo_actual[]" value="Personal de recepción"><span>Recepción</span></label>
+        <label class="opt"><input type="checkbox" name="equipo_actual[]" value="Personal administrativo"><span>Administrativo</span></label>
+        <label class="opt"><input type="checkbox" name="equipo_actual[]" value="Personal de limpieza"><span>Limpieza</span></label>
+        <label class="opt"><input type="checkbox" name="equipo_actual[]" value="Community manager"><span>Community manager</span></label>
+        <label class="opt"><input type="checkbox" name="equipo_actual[]" value="Contador"><span>Contador</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otros:</span><input type="text" name="equipo_actual_otro"></div>
+    </div>
+
+    <div class="field">
+      <label class="q">¿Qué función sentís que todavía falta cubrir?</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="funcion_falta[]" value="Recepción"><span>Recepción</span></label>
+        <label class="opt"><input type="checkbox" name="funcion_falta[]" value="Administración"><span>Administración</span></label>
+        <label class="opt"><input type="checkbox" name="funcion_falta[]" value="Cobranzas"><span>Cobranzas</span></label>
+        <label class="opt"><input type="checkbox" name="funcion_falta[]" value="Atención de consultas"><span>Atención de consultas</span></label>
+        <label class="opt"><input type="checkbox" name="funcion_falta[]" value="Redes sociales y comunicación"><span>Redes y comunicación</span></label>
+        <label class="opt"><input type="checkbox" name="funcion_falta[]" value="Coordinación docente"><span>Coordinación docente</span></label>
+        <label class="opt"><input type="checkbox" name="funcion_falta[]" value="Reemplazos"><span>Reemplazos</span></label>
+        <label class="opt"><input type="checkbox" name="funcion_falta[]" value="Limpieza"><span>Limpieza</span></label>
+        <label class="opt"><input type="checkbox" name="funcion_falta[]" value="Mantenimiento"><span>Mantenimiento</span></label>
+        <label class="opt"><input type="checkbox" name="funcion_falta[]" value="No falta ninguna función"><span>No falta ninguna</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otra:</span><input type="text" name="funcion_falta_otra"></div>
+    </div>
+
+    <div class="field">
+      <label class="q">Sobre la forma de trabajar</label>
+      <table class="grid">
+        <tr><th></th><th>Sí</th><th>En parte</th><th>No</th></tr>
+        <tr><td>Hay criterios claros para elegir profesoras</td>
+          <td><input type="radio" name="criterios_seleccion" value="Sí"></td><td><input type="radio" name="criterios_seleccion" value="En parte"></td><td><input type="radio" name="criterios_seleccion" value="No"></td></tr>
+        <tr><td>Se realiza clase de prueba antes de incorporar</td>
+          <td><input type="radio" name="clase_prueba" value="Sí"></td><td><input type="radio" name="clase_prueba" value="En parte"></td><td><input type="radio" name="clase_prueba" value="No"></td></tr>
+        <tr><td>Se explica cómo funciona el estudio al empezar</td>
+          <td><input type="radio" name="explica_funcionamiento" value="Sí"></td><td><input type="radio" name="explica_funcionamiento" value="En parte"></td><td><input type="radio" name="explica_funcionamiento" value="No"></td></tr>
+        <tr><td>Compartimos criterios de atención a alumnos</td>
+          <td><input type="radio" name="criterios_atencion" value="Sí"></td><td><input type="radio" name="criterios_atencion" value="En parte"></td><td><input type="radio" name="criterios_atencion" value="No"></td></tr>
+        <tr><td>Registramos molestias y antecedentes importantes</td>
+          <td><input type="radio" name="registro_antecedentes" value="Sí"></td><td><input type="radio" name="registro_antecedentes" value="En parte"></td><td><input type="radio" name="registro_antecedentes" value="No"></td></tr>
+        <tr><td>Las profesoras comparten novedades de alumnos</td>
+          <td><input type="radio" name="comparten_novedades" value="Sí"></td><td><input type="radio" name="comparten_novedades" value="En parte"></td><td><input type="radio" name="comparten_novedades" value="No"></td></tr>
+        <tr><td>Realizamos reuniones de equipo</td>
+          <td><input type="radio" name="reuniones_equipo" value="Sí"></td><td><input type="radio" name="reuniones_equipo" value="En parte"></td><td><input type="radio" name="reuniones_equipo" value="No"></td></tr>
+        <tr><td>Sabemos cómo actuar ante una emergencia</td>
+          <td><input type="radio" name="protocolo_emergencia" value="Sí"></td><td><input type="radio" name="protocolo_emergencia" value="En parte"></td><td><input type="radio" name="protocolo_emergencia" value="No"></td></tr>
+      </table>
+    </div>
+
+    <div class="field">
+      <label class="q">Las dificultades que aparecen con mayor frecuencia</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="dificultades_equipo[]" value="Impuntualidad"><span>Impuntualidad</span></label>
+        <label class="opt"><input type="checkbox" name="dificultades_equipo[]" value="Ausencias"><span>Ausencias</span></label>
+        <label class="opt"><input type="checkbox" name="dificultades_equipo[]" value="Falta de reemplazos"><span>Falta de reemplazos</span></label>
+        <label class="opt"><input type="checkbox" name="dificultades_equipo[]" value="Diferencias en la forma de trabajar"><span>Diferencias de trabajo</span></label>
+        <label class="opt"><input type="checkbox" name="dificultades_equipo[]" value="Problemas de comunicación"><span>Problemas de comunicación</span></label>
+        <label class="opt"><input type="checkbox" name="dificultades_equipo[]" value="Falta de compromiso"><span>Falta de compromiso</span></label>
+        <label class="opt"><input type="checkbox" name="dificultades_equipo[]" value="Dificultad para encontrar personas capacitadas"><span>Falta de personas capacitadas</span></label>
+        <label class="opt"><input type="checkbox" name="dificultades_equipo[]" value="Costo del personal"><span>Costo del personal</span></label>
+        <label class="opt"><input type="checkbox" name="dificultades_equipo[]" value="Sin dificultades importantes"><span>Sin dificultades importantes</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otra:</span><input type="text" name="dificultades_equipo_otra"></div>
+    </div>
+
+    <div class="field">
+      <label class="q">¿El equipo sabe claramente cómo esperás que se trabaje?</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="equipo_sabe_expectativa" value="Sí"><span>Sí</span></label>
+        <label class="opt"><input type="radio" name="equipo_sabe_expectativa" value="En algunos aspectos"><span>En algunos aspectos</span></label>
+        <label class="opt"><input type="radio" name="equipo_sabe_expectativa" value="No del todo"><span>No del todo</span></label>
+        <label class="opt"><input type="radio" name="equipo_sabe_expectativa" value="No estoy segura"><span>No estoy segura</span></label>
+      </div>
+    </div>
+
+    <div class="field cols2">
+      <div><label class="q">¿Qué problema se resolvería con pautas más claras?</label><textarea name="problema_pautas_claras"></textarea></div>
+      <div><label class="q">¿Qué función o persona te ayudaría a trabajar mejor?</label><textarea name="funcion_ayudaria"></textarea></div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">10</span><h2>Herramientas y tecnología</h2></div>
+
+    <div class="field">
+      <label class="q">¿Cómo organizás cada tarea?</label>
+      <table class="grid">
+        <tr><th></th><th>Cuaderno</th><th>Planilla</th><th>App/sistema</th><th>No se registra</th></tr>
+        <tr><td>Turnos y reservas</td>
+          <td><input type="radio" name="reg_turnos" value="Cuaderno"></td><td><input type="radio" name="reg_turnos" value="Planilla"></td><td><input type="radio" name="reg_turnos" value="Aplicación o sistema"></td><td><input type="radio" name="reg_turnos" value="No se registra"></td></tr>
+        <tr><td>Asistencia</td>
+          <td><input type="radio" name="reg_asistencia" value="Cuaderno"></td><td><input type="radio" name="reg_asistencia" value="Planilla"></td><td><input type="radio" name="reg_asistencia" value="Aplicación o sistema"></td><td><input type="radio" name="reg_asistencia" value="No se registra"></td></tr>
+        <tr><td>Pagos y deudas</td>
+          <td><input type="radio" name="reg_pagos" value="Cuaderno"></td><td><input type="radio" name="reg_pagos" value="Planilla"></td><td><input type="radio" name="reg_pagos" value="Aplicación o sistema"></td><td><input type="radio" name="reg_pagos" value="No se registra"></td></tr>
+        <tr><td>Datos de alumnos</td>
+          <td><input type="radio" name="reg_datos_alumnos" value="Cuaderno"></td><td><input type="radio" name="reg_datos_alumnos" value="Planilla"></td><td><input type="radio" name="reg_datos_alumnos" value="Aplicación o sistema"></td><td><input type="radio" name="reg_datos_alumnos" value="No se registra"></td></tr>
+        <tr><td>Información de salud</td>
+          <td><input type="radio" name="reg_salud" value="Cuaderno"></td><td><input type="radio" name="reg_salud" value="Planilla"></td><td><input type="radio" name="reg_salud" value="Aplicación o sistema"></td><td><input type="radio" name="reg_salud" value="No se registra"></td></tr>
+        <tr><td>Consultas recibidas</td>
+          <td><input type="radio" name="reg_consultas" value="Cuaderno"></td><td><input type="radio" name="reg_consultas" value="Planilla"></td><td><input type="radio" name="reg_consultas" value="Aplicación o sistema"></td><td><input type="radio" name="reg_consultas" value="No se registra"></td></tr>
+        <tr><td>Ingresos y gastos</td>
+          <td><input type="radio" name="reg_ingresos_gastos" value="Cuaderno"></td><td><input type="radio" name="reg_ingresos_gastos" value="Planilla"></td><td><input type="radio" name="reg_ingresos_gastos" value="Aplicación o sistema"></td><td><input type="radio" name="reg_ingresos_gastos" value="No se registra"></td></tr>
+        <tr><td>Reparaciones</td>
+          <td><input type="radio" name="reg_reparaciones" value="Cuaderno"></td><td><input type="radio" name="reg_reparaciones" value="Planilla"></td><td><input type="radio" name="reg_reparaciones" value="Aplicación o sistema"></td><td><input type="radio" name="reg_reparaciones" value="No se registra"></td></tr>
+      </table>
+    </div>
+
+    <div class="field">
+      <label class="q">¿Qué herramientas utilizás?</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="herramientas[]" value="WhatsApp Business"><span>WhatsApp Business</span></label>
+        <label class="opt"><input type="checkbox" name="herramientas[]" value="Respuestas rápidas o automáticas"><span>Respuestas automáticas</span></label>
+        <label class="opt"><input type="checkbox" name="herramientas[]" value="Sistema de turnos"><span>Sistema de turnos</span></label>
+        <label class="opt"><input type="checkbox" name="herramientas[]" value="Formularios digitales"><span>Formularios digitales</span></label>
+        <label class="opt"><input type="checkbox" name="herramientas[]" value="Pagos electrónicos"><span>Pagos electrónicos</span></label>
+        <label class="opt"><input type="checkbox" name="herramientas[]" value="Facturación electrónica"><span>Facturación electrónica</span></label>
+        <label class="opt"><input type="checkbox" name="herramientas[]" value="Archivos compartidos en la nube"><span>Archivos en la nube</span></label>
+        <label class="opt"><input type="checkbox" name="herramientas[]" value="Software contable"><span>Software contable</span></label>
+        <label class="opt"><input type="checkbox" name="herramientas[]" value="Planillas con indicadores"><span>Planillas con indicadores</span></label>
+        <label class="opt"><input type="checkbox" name="herramientas[]" value="Inteligencia artificial"><span>Inteligencia artificial</span></label>
+        <label class="opt"><input type="checkbox" name="herramientas[]" value="Ninguna herramienta específica"><span>Ninguna en particular</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otras:</span><input type="text" name="herramientas_otra"></div>
+    </div>
+
+    <div class="field">
+      <label class="q">¿Qué tareas te gustaría simplificar? <span class="hint">Hasta tres</span></label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="simplificar[]" value="Reservas y cancelaciones"><span>Reservas y cancelaciones</span></label>
+        <label class="opt"><input type="checkbox" name="simplificar[]" value="Recordatorios de clases"><span>Recordatorios de clases</span></label>
+        <label class="opt"><input type="checkbox" name="simplificar[]" value="Seguimiento de pagos"><span>Seguimiento de pagos</span></label>
+        <label class="opt"><input type="checkbox" name="simplificar[]" value="Avisos de vencimiento"><span>Avisos de vencimiento</span></label>
+        <label class="opt"><input type="checkbox" name="simplificar[]" value="Respuesta y seguimiento de consultas"><span>Seguimiento de consultas</span></label>
+        <label class="opt"><input type="checkbox" name="simplificar[]" value="Registro de asistencia"><span>Registro de asistencia</span></label>
+        <label class="opt"><input type="checkbox" name="simplificar[]" value="Recuperaciones"><span>Recuperaciones</span></label>
+        <label class="opt"><input type="checkbox" name="simplificar[]" value="Facturación"><span>Facturación</span></label>
+        <label class="opt"><input type="checkbox" name="simplificar[]" value="Comunicación con el equipo"><span>Comunicación con el equipo</span></label>
+        <label class="opt"><input type="checkbox" name="simplificar[]" value="Seguimiento de alumnos que dejaron de asistir"><span>Alumnos que dejaron</span></label>
+        <label class="opt"><input type="checkbox" name="simplificar[]" value="Control de ingresos y gastos"><span>Control de ingresos y gastos</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otra:</span><input type="text" name="simplificar_otra"></div>
+    </div>
+
+    <div class="field">
+      <label class="q">¿Qué te frena para incorporar nuevas herramientas?</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="frenos_tecnologia[]" value="Falta de tiempo"><span>Falta de tiempo</span></label>
+        <label class="opt"><input type="checkbox" name="frenos_tecnologia[]" value="No saber cuál elegir"><span>No saber cuál elegir</span></label>
+        <label class="opt"><input type="checkbox" name="frenos_tecnologia[]" value="Falta de conocimientos"><span>Falta de conocimientos</span></label>
+        <label class="opt"><input type="checkbox" name="frenos_tecnologia[]" value="Costo"><span>Costo</span></label>
+        <label class="opt"><input type="checkbox" name="frenos_tecnologia[]" value="Temor a que el equipo no la use"><span>Temor: el equipo no la use</span></label>
+        <label class="opt"><input type="checkbox" name="frenos_tecnologia[]" value="Temor a que los alumnos no se adapten"><span>Temor: alumnos no se adapten</span></label>
+        <label class="opt"><input type="checkbox" name="frenos_tecnologia[]" value="Ya probé herramientas que no funcionaron"><span>Ya probé y no funcionó</span></label>
+        <label class="opt"><input type="checkbox" name="frenos_tecnologia[]" value="No lo considero prioritario"><span>No es prioritario</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otro:</span><input type="text" name="frenos_tecnologia_otro"></div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">11</span><h2>Recursos con los que empezaste</h2></div>
+
+    <div class="field">
+      <label class="q">Cuando abriste, contabas con</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="recursos_inicio[]" value="El espacio adecuado"><span>El espacio adecuado</span></label>
+        <label class="opt"><input type="checkbox" name="recursos_inicio[]" value="Los reformers que necesitaba"><span>Los reformers necesarios</span></label>
+        <label class="opt"><input type="checkbox" name="recursos_inicio[]" value="Equipamiento complementario"><span>Equipamiento complementario</span></label>
+        <label class="opt"><input type="checkbox" name="recursos_inicio[]" value="Mobiliario"><span>Mobiliario</span></label>
+        <label class="opt"><input type="checkbox" name="recursos_inicio[]" value="Elementos de seguridad"><span>Elementos de seguridad</span></label>
+        <label class="opt"><input type="checkbox" name="recursos_inicio[]" value="Dinero para sostener los primeros meses"><span>Dinero para los primeros meses</span></label>
+        <label class="opt"><input type="checkbox" name="recursos_inicio[]" value="Una base inicial de alumnos"><span>Base inicial de alumnos</span></label>
+        <label class="opt"><input type="checkbox" name="recursos_inicio[]" value="Personal o colaboradores"><span>Personal o colaboradores</span></label>
+        <label class="opt"><input type="checkbox" name="recursos_inicio[]" value="Un sistema administrativo"><span>Sistema administrativo</span></label>
+        <label class="opt"><input type="checkbox" name="recursos_inicio[]" value="Redes sociales activas"><span>Redes sociales activas</span></label>
+        <label class="opt"><input type="checkbox" name="recursos_inicio[]" value="Asesoramiento contable"><span>Asesoramiento contable</span></label>
+        <label class="opt"><input type="checkbox" name="recursos_inicio[]" value="Apoyo familiar o profesional"><span>Apoyo familiar/profesional</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">Sentís que comenzaste con</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="nivel_recursos_inicio" value="Todo lo que necesitaba"><span>Todo lo que necesitaba</span></label>
+        <label class="opt"><input type="radio" name="nivel_recursos_inicio" value="Estructura mínima pero suficiente"><span>Mínima pero suficiente</span></label>
+        <label class="opt"><input type="radio" name="nivel_recursos_inicio" value="Menos recursos de los necesarios"><span>Menos de lo necesario</span></label>
+        <label class="opt"><input type="radio" name="nivel_recursos_inicio" value="Más cosas de las necesarias"><span>Más de lo necesario</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label class="q">La inversión inicial fue</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="inversion_inicial_vs_previsto" value="Menor de lo previsto"><span>Menor de lo previsto</span></label>
+        <label class="opt"><input type="radio" name="inversion_inicial_vs_previsto" value="Similar a lo previsto"><span>Similar a lo previsto</span></label>
+        <label class="opt"><input type="radio" name="inversion_inicial_vs_previsto" value="Mayor de lo previsto"><span>Mayor de lo previsto</span></label>
+        <label class="opt"><input type="radio" name="inversion_inicial_vs_previsto" value="No había estimación"><span>No había estimación</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">¿Cómo financiaste el comienzo?</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="financiamiento[]" value="Ahorros propios"><span>Ahorros propios</span></label>
+        <label class="opt"><input type="checkbox" name="financiamiento[]" value="Ingresos de otra actividad"><span>Ingresos de otra actividad</span></label>
+        <label class="opt"><input type="checkbox" name="financiamiento[]" value="Préstamo"><span>Préstamo</span></label>
+        <label class="opt"><input type="checkbox" name="financiamiento[]" value="Tarjetas o cuotas"><span>Tarjetas o cuotas</span></label>
+        <label class="opt"><input type="checkbox" name="financiamiento[]" value="Ayuda familiar"><span>Ayuda familiar</span></label>
+        <label class="opt"><input type="checkbox" name="financiamiento[]" value="Aporte de una socia"><span>Aporte de una socia</span></label>
+        <label class="opt"><input type="checkbox" name="financiamiento[]" value="Reinversión de primeros ingresos"><span>Reinversión de ingresos</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otra forma:</span><input type="text" name="financiamiento_otra"></div>
+    </div>
+
+    <div class="field cols2">
+      <div><label class="q">Si volvieras a empezar, invertiría desde el día 1 en</label><textarea name="invertiria_desde_dia1"></textarea></div>
+      <div><label class="q">No volvería a invertir en</label><textarea name="no_invertiria"></textarea></div>
+    </div>
+    <div class="field"><label class="q">Abrí con algunas cosas provisorias, como</label><textarea name="cosas_provisorias"></textarea></div>
+  </section>
+
+  <!-- 12 -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">12</span><h2>Lo que fuiste incorporando</h2></div>
+
+    <div class="field">
+      <label class="q">Desde la apertura sumaste</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="incorporado[]" value="Más reformers"><span>Más reformers</span></label>
+        <label class="opt"><input type="checkbox" name="incorporado[]" value="Box, aros, pelotas, bandas, etc"><span>Accesorios (box, aros, bandas)</span></label>
+        <label class="opt"><input type="checkbox" name="incorporado[]" value="Mobiliario"><span>Mobiliario</span></label>
+        <label class="opt"><input type="checkbox" name="incorporado[]" value="Aire acondicionado o calefacción"><span>Aire acondicionado/calefacción</span></label>
+        <label class="opt"><input type="checkbox" name="incorporado[]" value="Mejoras en el local"><span>Mejoras en el local</span></label>
+        <label class="opt"><input type="checkbox" name="incorporado[]" value="Elementos de seguridad"><span>Elementos de seguridad</span></label>
+        <label class="opt"><input type="checkbox" name="incorporado[]" value="Tecnología"><span>Tecnología</span></label>
+        <label class="opt"><input type="checkbox" name="incorporado[]" value="Personal"><span>Personal</span></label>
+        <label class="opt"><input type="checkbox" name="incorporado[]" value="Servicios externos"><span>Servicios externos</span></label>
+        <label class="opt"><input type="checkbox" name="incorporado[]" value="Publicidad, cartelería o imagen"><span>Publicidad/imagen</span></label>
+        <label class="opt"><input type="checkbox" name="incorporado[]" value="Todavía no incorporé nuevos recursos"><span>Todavía no incorporé nada</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otros:</span><input type="text" name="incorporado_otro"></div>
+    </div>
+
+    <div class="field"><label class="q">La incorporación que más ayudó al estudio</label><textarea name="incorporacion_mas_ayudo"></textarea></div>
+    <div class="field cols2">
+      <div><label class="q">Una compra que uso menos de lo que imaginaba</label><textarea name="compra_uso_menos"></textarea></div>
+      <div><label class="q">Un recurso que hoy no estamos aprovechando</label><textarea name="recurso_no_aprovechado"></textarea></div>
+    </div>
+
+    <div class="field">
+      <label class="q">Lo que incorporaste te permitió</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="beneficio_incorporado[]" value="Recibir más alumnos"><span>Recibir más alumnos</span></label>
+        <label class="opt"><input type="checkbox" name="beneficio_incorporado[]" value="Abrir nuevos horarios"><span>Abrir nuevos horarios</span></label>
+        <label class="opt"><input type="checkbox" name="beneficio_incorporado[]" value="Agregar actividades"><span>Agregar actividades</span></label>
+        <label class="opt"><input type="checkbox" name="beneficio_incorporado[]" value="Mejorar las clases"><span>Mejorar las clases</span></label>
+        <label class="opt"><input type="checkbox" name="beneficio_incorporado[]" value="Mejorar la experiencia del alumno"><span>Mejor experiencia del alumno</span></label>
+        <label class="opt"><input type="checkbox" name="beneficio_incorporado[]" value="Ahorrar tiempo"><span>Ahorrar tiempo</span></label>
+        <label class="opt"><input type="checkbox" name="beneficio_incorporado[]" value="Reducir trabajo manual"><span>Reducir trabajo manual</span></label>
+        <label class="opt"><input type="checkbox" name="beneficio_incorporado[]" value="Diferenciarte de otros estudios"><span>Diferenciarte de otros</span></label>
+        <label class="opt"><input type="checkbox" name="beneficio_incorporado[]" value="Todavía no observé un cambio concreto"><span>Sin cambio observado aún</span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">13</span><h2>Equipamiento y espacio</h2></div>
+
+    <div class="field">
+      <label class="q">Sobre el equipamiento</label>
+      <table class="grid">
+        <tr><th></th><th>Sí</th><th>En parte</th><th>No</th></tr>
+        <tr><td>El equipamiento actual alcanza para trabajar bien</td>
+          <td><input type="radio" name="equip_alcanza" value="Sí"></td><td><input type="radio" name="equip_alcanza" value="En parte"></td><td><input type="radio" name="equip_alcanza" value="No"></td></tr>
+        <tr><td>Los equipos están en buen estado</td>
+          <td><input type="radio" name="equip_buen_estado" value="Sí"></td><td><input type="radio" name="equip_buen_estado" value="En parte"></td><td><input type="radio" name="equip_buen_estado" value="No"></td></tr>
+        <tr><td>Se realiza mantenimiento preventivo</td>
+          <td><input type="radio" name="equip_mantenimiento" value="Sí"></td><td><input type="radio" name="equip_mantenimiento" value="En parte"></td><td><input type="radio" name="equip_mantenimiento" value="No"></td></tr>
+        <tr><td>Se registran las reparaciones</td>
+          <td><input type="radio" name="equip_registro_reparaciones" value="Sí"></td><td><input type="radio" name="equip_registro_reparaciones" value="En parte"></td><td><input type="radio" name="equip_registro_reparaciones" value="No"></td></tr>
+        <tr><td>Tengo proveedores de confianza</td>
+          <td><input type="radio" name="equip_proveedores" value="Sí"></td><td><input type="radio" name="equip_proveedores" value="En parte"></td><td><input type="radio" name="equip_proveedores" value="No"></td></tr>
+        <tr><td>Hay dinero reservado para roturas</td>
+          <td><input type="radio" name="equip_reserva_roturas" value="Sí"></td><td><input type="radio" name="equip_reserva_roturas" value="En parte"></td><td><input type="radio" name="equip_reserva_roturas" value="No"></td></tr>
+        <tr><td>Hay elementos que casi no se utilizan</td>
+          <td><input type="radio" name="equip_sin_uso" value="Sí"></td><td><input type="radio" name="equip_sin_uso" value="En parte"></td><td><input type="radio" name="equip_sin_uso" value="No"></td></tr>
+      </table>
+    </div>
+
+    <div class="field"><label class="q">El equipo o elemento que hoy más necesitarías incorporar</label><textarea name="equipo_necesario"></textarea></div>
+
+    <div class="field">
+      <label class="q">Esa incorporación te permitiría</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="beneficio_equipo_nuevo[]" value="Mejorar la calidad de las clases"><span>Mejorar calidad de clases</span></label>
+        <label class="opt"><input type="checkbox" name="beneficio_equipo_nuevo[]" value="Trabajar con más seguridad"><span>Trabajar con más seguridad</span></label>
+        <label class="opt"><input type="checkbox" name="beneficio_equipo_nuevo[]" value="Recibir más alumnos"><span>Recibir más alumnos</span></label>
+        <label class="opt"><input type="checkbox" name="beneficio_equipo_nuevo[]" value="Ofrecer un nuevo servicio"><span>Ofrecer nuevo servicio</span></label>
+        <label class="opt"><input type="checkbox" name="beneficio_equipo_nuevo[]" value="Trabajar mejor con ciertas patologías"><span>Trabajar mejor con patologías</span></label>
+        <label class="opt"><input type="checkbox" name="beneficio_equipo_nuevo[]" value="Reemplazar un equipo deteriorado"><span>Reemplazar equipo deteriorado</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otra:</span><input type="text" name="beneficio_equipo_nuevo_otra"></div>
+    </div>
+
+    <div class="field">
+      <label class="q">Sobre el espacio</label>
+      <table class="grid">
+        <tr><th></th><th>Funciona bien</th><th>Podría mejorar</th><th>Es urgente</th></tr>
+        <tr><td>Tamaño del espacio</td><td><input type="radio" name="esp_tamano" value="Funciona bien"></td><td><input type="radio" name="esp_tamano" value="Podría mejorar"></td><td><input type="radio" name="esp_tamano" value="Es urgente"></td></tr>
+        <tr><td>Distribución</td><td><input type="radio" name="esp_distribucion" value="Funciona bien"></td><td><input type="radio" name="esp_distribucion" value="Podría mejorar"></td><td><input type="radio" name="esp_distribucion" value="Es urgente"></td></tr>
+        <tr><td>Circulación</td><td><input type="radio" name="esp_circulacion" value="Funciona bien"></td><td><input type="radio" name="esp_circulacion" value="Podría mejorar"></td><td><input type="radio" name="esp_circulacion" value="Es urgente"></td></tr>
+        <tr><td>Ventilación</td><td><input type="radio" name="esp_ventilacion" value="Funciona bien"></td><td><input type="radio" name="esp_ventilacion" value="Podría mejorar"></td><td><input type="radio" name="esp_ventilacion" value="Es urgente"></td></tr>
+        <tr><td>Calefacción o A/A</td><td><input type="radio" name="esp_calefaccion" value="Funciona bien"></td><td><input type="radio" name="esp_calefaccion" value="Podría mejorar"></td><td><input type="radio" name="esp_calefaccion" value="Es urgente"></td></tr>
+        <tr><td>Iluminación</td><td><input type="radio" name="esp_iluminacion" value="Funciona bien"></td><td><input type="radio" name="esp_iluminacion" value="Podría mejorar"></td><td><input type="radio" name="esp_iluminacion" value="Es urgente"></td></tr>
+        <tr><td>Baños o vestuario</td><td><input type="radio" name="esp_banos" value="Funciona bien"></td><td><input type="radio" name="esp_banos" value="Podría mejorar"></td><td><input type="radio" name="esp_banos" value="Es urgente"></td></tr>
+        <tr><td>Recepción o espera</td><td><input type="radio" name="esp_recepcion" value="Funciona bien"></td><td><input type="radio" name="esp_recepcion" value="Podría mejorar"></td><td><input type="radio" name="esp_recepcion" value="Es urgente"></td></tr>
+        <tr><td>Lugar para guardar elementos</td><td><input type="radio" name="esp_guardado" value="Funciona bien"></td><td><input type="radio" name="esp_guardado" value="Podría mejorar"></td><td><input type="radio" name="esp_guardado" value="Es urgente"></td></tr>
+        <tr><td>Accesibilidad</td><td><input type="radio" name="esp_accesibilidad" value="Funciona bien"></td><td><input type="radio" name="esp_accesibilidad" value="Podría mejorar"></td><td><input type="radio" name="esp_accesibilidad" value="Es urgente"></td></tr>
+        <tr><td>Seguridad</td><td><input type="radio" name="esp_seguridad" value="Funciona bien"></td><td><input type="radio" name="esp_seguridad" value="Podría mejorar"></td><td><input type="radio" name="esp_seguridad" value="Es urgente"></td></tr>
+        <tr><td>Imagen y ambientación</td><td><input type="radio" name="esp_imagen" value="Funciona bien"></td><td><input type="radio" name="esp_imagen" value="Podría mejorar"></td><td><input type="radio" name="esp_imagen" value="Es urgente"></td></tr>
+        <tr><td>Fachada y cartelería</td><td><input type="radio" name="esp_fachada" value="Funciona bien"></td><td><input type="radio" name="esp_fachada" value="Podría mejorar"></td><td><input type="radio" name="esp_fachada" value="Es urgente"></td></tr>
+      </table>
+    </div>
+
+    <div class="field cols2">
+      <div>
+        <label class="q">¿El local tiene los metros y distribución necesarios?</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="local_suficiente" value="Sí"><span>Sí</span></label>
+          <label class="opt"><input type="radio" name="local_suficiente" value="En parte"><span>En parte</span></label>
+          <label class="opt"><input type="radio" name="local_suficiente" value="No"><span>No</span></label>
+          <label class="opt"><input type="radio" name="local_suficiente" value="No estoy segura"><span>No estoy segura</span></label>
+        </div>
+      </div>
+      <div>
+        <label class="q">¿Hay lugar para más equipos o alumnos?</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="lugar_para_crecer" value="Sí"><span>Sí</span></label>
+          <label class="opt"><input type="radio" name="lugar_para_crecer" value="De manera limitada"><span>Limitada</span></label>
+          <label class="opt"><input type="radio" name="lugar_para_crecer" value="No"><span>No</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="field"><label class="q">La mejora del espacio más importante</label><textarea name="mejora_espacio_importante"></textarea></div>
+  </section>
+
+  <!-- 14 -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">14</span><h2>Ahorro, mejoras e inversiones</h2></div>
+
+    <div class="field">
+      <label class="q">Actualmente</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="situacion_ahorro" value="Separo dinero para mejoras cada mes"><span>Separo dinero para mejoras</span></label>
+        <label class="opt"><input type="radio" name="situacion_ahorro" value="Estoy ahorrando para una mejora concreta"><span>Ahorro para mejora concreta</span></label>
+        <label class="opt"><input type="radio" name="situacion_ahorro" value="Reinvierto cuando queda disponible"><span>Reinvierto si sobra</span></label>
+        <label class="opt"><input type="radio" name="situacion_ahorro" value="Invierto cuando surge necesidad urgente"><span>Invierto por urgencia</span></label>
+        <label class="opt"><input type="radio" name="situacion_ahorro" value="Estoy pagando compras o mejoras anteriores"><span>Pagando compras anteriores</span></label>
+        <label class="opt"><input type="radio" name="situacion_ahorro" value="No puedo ahorrar ni reinvertir"><span>No puedo ahorrar ahora</span></label>
+      </div>
+    </div>
+
+    <div class="field"><label class="q">La próxima mejora o compra que me gustaría realizar</label><textarea name="proxima_mejora"></textarea></div>
+
+    <div class="field cols2">
+      <div>
+        <label class="q">La necesito</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="plazo_mejora" value="Próximos 3 meses"><span>Próx. 3 meses</span></label>
+          <label class="opt"><input type="radio" name="plazo_mejora" value="Próximos 6 meses"><span>Próx. 6 meses</span></label>
+          <label class="opt"><input type="radio" name="plazo_mejora" value="Próximo año"><span>Próximo año</span></label>
+          <label class="opt"><input type="radio" name="plazo_mejora" value="Más adelante"><span>Más adelante</span></label>
+        </div>
+      </div>
+      <div>
+        <label class="q">Considero que esa mejora es</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="importancia_mejora" value="Indispensable"><span>Indispensable</span></label>
+          <label class="opt"><input type="radio" name="importancia_mejora" value="Importante"><span>Importante</span></label>
+          <label class="opt"><input type="radio" name="importancia_mejora" value="Deseable, puede esperar"><span>Deseable, puede esperar</span></label>
+          <label class="opt"><input type="radio" name="importancia_mejora" value="Principalmente estética"><span>Principalmente estética</span></label>
+          <label class="opt"><input type="radio" name="importancia_mejora" value="No estoy segura de que se justifique"><span>No estoy segura</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">Esa inversión podría</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="impacto_inversion[]" value="Generar más ingresos"><span>Generar más ingresos</span></label>
+        <label class="opt"><input type="checkbox" name="impacto_inversion[]" value="Ahorrar tiempo"><span>Ahorrar tiempo</span></label>
+        <label class="opt"><input type="checkbox" name="impacto_inversion[]" value="Reducir gastos"><span>Reducir gastos</span></label>
+        <label class="opt"><input type="checkbox" name="impacto_inversion[]" value="Mejorar la seguridad"><span>Mejorar la seguridad</span></label>
+        <label class="opt"><input type="checkbox" name="impacto_inversion[]" value="Mejorar la experiencia del alumno"><span>Mejor experiencia del alumno</span></label>
+        <label class="opt"><input type="checkbox" name="impacto_inversion[]" value="Permitir un nuevo servicio"><span>Nuevo servicio</span></label>
+        <label class="opt"><input type="checkbox" name="impacto_inversion[]" value="Reducir mi carga de trabajo"><span>Reducir mi carga</span></label>
+        <label class="opt"><input type="checkbox" name="impacto_inversion[]" value="Mejorar la imagen del estudio"><span>Mejorar la imagen</span></label>
+        <label class="opt"><input type="checkbox" name="impacto_inversion[]" value="No tengo claro el resultado"><span>No tengo claro el resultado</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">Antes de invertir suelo tener en cuenta <span class="hint">Hasta cuatro</span></label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="criterios_inversion[]" value="El precio"><span>El precio</span></label>
+        <label class="opt"><input type="checkbox" name="criterios_inversion[]" value="La urgencia"><span>La urgencia</span></label>
+        <label class="opt"><input type="checkbox" name="criterios_inversion[]" value="Posibilidad de generar ingresos"><span>Generar ingresos</span></label>
+        <label class="opt"><input type="checkbox" name="criterios_inversion[]" value="Ahorro de tiempo"><span>Ahorro de tiempo</span></label>
+        <label class="opt"><input type="checkbox" name="criterios_inversion[]" value="La seguridad"><span>La seguridad</span></label>
+        <label class="opt"><input type="checkbox" name="criterios_inversion[]" value="Opinión de los alumnos"><span>Opinión de alumnos</span></label>
+        <label class="opt"><input type="checkbox" name="criterios_inversion[]" value="Opinión del equipo"><span>Opinión del equipo</span></label>
+        <label class="opt"><input type="checkbox" name="criterios_inversion[]" value="La durabilidad"><span>Durabilidad</span></label>
+        <label class="opt"><input type="checkbox" name="criterios_inversion[]" value="Posibilidad de financiar"><span>Posibilidad de financiar</span></label>
+        <label class="opt"><input type="checkbox" name="criterios_inversion[]" value="Espacio disponible"><span>Espacio disponible</span></label>
+        <label class="opt"><input type="checkbox" name="criterios_inversion[]" value="Imagen del estudio"><span>Imagen del estudio</span></label>
+        <label class="opt"><input type="checkbox" name="criterios_inversion[]" value="Mi intuición"><span>Mi intuición</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">¿Hay recursos actuales que podrían aprovecharse mejor antes de comprar algo nuevo?</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="recursos_aprovechables" value="Sí"><span>Sí</span></label>
+        <label class="opt"><input type="radio" name="recursos_aprovechables" value="Tal vez"><span>Tal vez</span></label>
+        <label class="opt"><input type="radio" name="recursos_aprovechables" value="No"><span>No</span></label>
+        <label class="opt"><input type="radio" name="recursos_aprovechables" value="No estoy segura"><span>No estoy segura</span></label>
+      </div>
+    </div>
+    <div class="field"><label class="q">¿Cuáles?</label><textarea name="recursos_aprovechables_cuales"></textarea></div>
+
+    <div class="field"><label class="q">Una inversión que estoy evaluando, pero no sé si conviene</label><textarea name="inversion_evaluando"></textarea></div>
+
+    <div class="field">
+      <label class="q">Para decidir necesitaría conocer</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="info_para_decidir[]" value="El costo total"><span>El costo total</span></label>
+        <label class="opt"><input type="checkbox" name="info_para_decidir[]" value="Valor de cuotas o financiación"><span>Cuotas/financiación</span></label>
+        <label class="opt"><input type="checkbox" name="info_para_decidir[]" value="Gastos de mantenimiento"><span>Gastos de mantenimiento</span></label>
+        <label class="opt"><input type="checkbox" name="info_para_decidir[]" value="Ingresos adicionales posibles"><span>Ingresos adicionales posibles</span></label>
+        <label class="opt"><input type="checkbox" name="info_para_decidir[]" value="Tiempo de recupero"><span>Tiempo de recupero</span></label>
+        <label class="opt"><input type="checkbox" name="info_para_decidir[]" value="Si realmente existe demanda"><span>Si existe demanda</span></label>
+        <label class="opt"><input type="checkbox" name="info_para_decidir[]" value="Si tengo espacio suficiente"><span>Si tengo espacio suficiente</span></label>
+        <label class="opt"><input type="checkbox" name="info_para_decidir[]" value="Si hay alternativa más económica"><span>Alternativa más económica</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otra información:</span><input type="text" name="info_para_decidir_otra"></div>
+    </div>
+  </section>
+
+  <!-- 15 -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">15</span><h2>Pensando en una posible solución</h2></div>
+
+    <div class="field"><label class="q">Si pudieras resolver un solo problema en los próximos 3 meses, ¿cuál elegirías?</label><textarea name="problema_a_resolver_3meses"></textarea></div>
+    <div class="field"><label class="q">¿Qué cambio concreto te gustaría conseguir?</label><textarea name="cambio_concreto"></textarea></div>
+
+    <div class="field">
+      <label class="q">¿Cómo podrías darte cuenta de que hubo una mejora?</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="senales_mejora[]" value="Aumentaron los ingresos"><span>Aumentaron los ingresos</span></label>
+        <label class="opt"><input type="checkbox" name="senales_mejora[]" value="Se completaron más horarios"><span>Más horarios completos</span></label>
+        <label class="opt"><input type="checkbox" name="senales_mejora[]" value="Disminuyeron las bajas"><span>Disminuyeron las bajas</span></label>
+        <label class="opt"><input type="checkbox" name="senales_mejora[]" value="Ahorré tiempo"><span>Ahorré tiempo</span></label>
+        <label class="opt"><input type="checkbox" name="senales_mejora[]" value="Bajó mi nivel de estrés"><span>Bajó mi nivel de estrés</span></label>
+        <label class="opt"><input type="checkbox" name="senales_mejora[]" value="El equipo trabaja con mayor claridad"><span>Equipo con más claridad</span></label>
+        <label class="opt"><input type="checkbox" name="senales_mejora[]" value="Tengo información para decidir"><span>Tengo info para decidir</span></label>
+        <label class="opt"><input type="checkbox" name="senales_mejora[]" value="Se redujeron errores o reclamos"><span>Menos errores/reclamos</span></label>
+        <label class="opt"><input type="checkbox" name="senales_mejora[]" value="Logré delegar una tarea"><span>Logré delegar una tarea</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otro resultado:</span><input type="text" name="senales_mejora_otro"></div>
+    </div>
+
+    <div class="field">
+      <label class="q">Para lograrlo, sentís que necesitarías</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="que_necesitaria[]" value="Una mirada general sobre el estudio"><span>Mirada general del estudio</span></label>
+        <label class="opt"><input type="checkbox" name="que_necesitaria[]" value="Ayuda para descubrir dónde está el problema"><span>Ayuda a descubrir el problema</span></label>
+        <label class="opt"><input type="checkbox" name="que_necesitaria[]" value="Una herramienta o planilla práctica"><span>Herramienta o planilla práctica</span></label>
+        <label class="opt"><input type="checkbox" name="que_necesitaria[]" value="Un plan de acción paso a paso"><span>Plan de acción paso a paso</span></label>
+        <label class="opt"><input type="checkbox" name="que_necesitaria[]" value="Capacitación"><span>Capacitación</span></label>
+        <label class="opt"><input type="checkbox" name="que_necesitaria[]" value="Ayuda para implementar los cambios"><span>Ayuda para implementar</span></label>
+        <label class="opt"><input type="checkbox" name="que_necesitaria[]" value="Seguimiento durante un tiempo"><span>Seguimiento en el tiempo</span></label>
+        <label class="opt"><input type="checkbox" name="que_necesitaria[]" value="Una persona con quien analizar decisiones"><span>Con quién analizar decisiones</span></label>
+        <label class="opt"><input type="checkbox" name="que_necesitaria[]" value="No estoy segura todavía"><span>No estoy segura todavía</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">¿Qué forma de acompañamiento te resultaría más cómoda?</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="forma_acompanamiento[]" value="Una conversación puntual"><span>Conversación puntual</span></label>
+        <label class="opt"><input type="checkbox" name="forma_acompanamiento[]" value="Un diagnóstico con devolución"><span>Diagnóstico con devolución</span></label>
+        <label class="opt"><input type="checkbox" name="forma_acompanamiento[]" value="Varios encuentros con objetivo concreto"><span>Varios encuentros</span></label>
+        <label class="opt"><input type="checkbox" name="forma_acompanamiento[]" value="Acompañamiento mensual"><span>Acompañamiento mensual</span></label>
+        <label class="opt"><input type="checkbox" name="forma_acompanamiento[]" value="Capacitación para el equipo"><span>Capacitación para el equipo</span></label>
+        <label class="opt"><input type="checkbox" name="forma_acompanamiento[]" value="Encuentros con otras dueñas"><span>Encuentros con otras dueñas</span></label>
+        <label class="opt"><input type="checkbox" name="forma_acompanamiento[]" value="Herramientas para aplicar por mi cuenta"><span>Herramientas por mi cuenta</span></label>
+        <label class="opt"><input type="checkbox" name="forma_acompanamiento[]" value="Un servicio que también implemente"><span>Servicio que también implemente</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">¿Qué tendría que ofrecer una consultora para que confíes en ella?</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="condiciones_confianza[]" value="Conocer cómo funciona un estudio de Pilates"><span>Conocer el funcionamiento real</span></label>
+        <label class="opt"><input type="checkbox" name="condiciones_confianza[]" value="Comprender la realidad de una profesora y dueña"><span>Comprender la realidad de dueña</span></label>
+        <label class="opt"><input type="checkbox" name="condiciones_confianza[]" value="Conocimientos económicos y administrativos"><span>Conocimientos económicos</span></label>
+        <label class="opt"><input type="checkbox" name="condiciones_confianza[]" value="Ofrecer herramientas sencillas"><span>Herramientas sencillas</span></label>
+        <label class="opt"><input type="checkbox" name="condiciones_confianza[]" value="Ayudar a implementar, no solo aconsejar"><span>Ayudar a implementar</span></label>
+        <label class="opt"><input type="checkbox" name="condiciones_confianza[]" value="Acompañar sin juzgar"><span>Acompañar sin juzgar</span></label>
+        <label class="opt"><input type="checkbox" name="condiciones_confianza[]" value="Mantener la confidencialidad"><span>Mantener la confidencialidad</span></label>
+        <label class="opt"><input type="checkbox" name="condiciones_confianza[]" value="Mostrar resultados concretos"><span>Mostrar resultados concretos</span></label>
+        <label class="opt"><input type="checkbox" name="condiciones_confianza[]" value="Tener experiencia en el sector"><span>Experiencia en el sector</span></label>
+        <label class="opt"><input type="checkbox" name="condiciones_confianza[]" value="Adaptarse al tamaño del estudio"><span>Adaptarse al tamaño del estudio</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otra condición:</span><input type="text" name="condiciones_confianza_otra"></div>
+    </div>
+
+    <div class="field"><label class="q">¿Qué tipo de servicio no te serviría o no contratarías?</label><textarea name="servicio_no_contrataria"></textarea></div>
+
+    <div class="field">
+      <label class="q">¿Te interesaría probar una primera herramienta sobre alguno de tus problemas?</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="interes_probar_herramienta" value="Sí"><span>Sí</span></label>
+        <label class="opt"><input type="radio" name="interes_probar_herramienta" value="Tal vez, según la propuesta"><span>Tal vez</span></label>
+        <label class="opt"><input type="radio" name="interes_probar_herramienta" value="No por el momento"><span>No por el momento</span></label>
+      </div>
+    </div>
+    <div class="field"><label class="q">La herramienta que más me interesaría probar sería para</label><textarea name="herramienta_interes"></textarea></div>
+  </section>
+
+  <!-- 16 -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">16</span><h2>Mirando hacia adelante</h2></div>
+
+    <div class="field">
+      <label class="q">Dentro de uno o dos años me gustaría</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="metas_futuro[]" value="Tener una base estable de alumnos"><span>Base estable de alumnos</span></label>
+        <label class="opt"><input type="checkbox" name="metas_futuro[]" value="Mejorar la ganancia sin ampliar el estudio"><span>Mejorar ganancia sin ampliar</span></label>
+        <label class="opt"><input type="checkbox" name="metas_futuro[]" value="Incorporar más profesoras"><span>Incorporar más profesoras</span></label>
+        <label class="opt"><input type="checkbox" name="metas_futuro[]" value="Trabajar menos horas dando clases"><span>Trabajar menos horas de clase</span></label>
+        <label class="opt"><input type="checkbox" name="metas_futuro[]" value="Tener más tiempo para dirigir el estudio"><span>Más tiempo para dirigir</span></label>
+        <label class="opt"><input type="checkbox" name="metas_futuro[]" value="Agregar nuevos servicios"><span>Agregar nuevos servicios</span></label>
+        <label class="opt"><input type="checkbox" name="metas_futuro[]" value="Especializarme en un tipo de público"><span>Especializarme en un público</span></label>
+        <label class="opt"><input type="checkbox" name="metas_futuro[]" value="Ampliar el espacio"><span>Ampliar el espacio</span></label>
+        <label class="opt"><input type="checkbox" name="metas_futuro[]" value="Abrir otra sede"><span>Abrir otra sede</span></label>
+        <label class="opt"><input type="checkbox" name="metas_futuro[]" value="Mantener un estudio pequeño y personalizado"><span>Mantenerlo pequeño y personal</span></label>
+      </div>
+      <div class="opt-other"><span style="font-size:13px;color:var(--ink-soft)">Otra meta:</span><input type="text" name="metas_futuro_otra"></div>
+    </div>
+
+    <div class="field"><label class="q">El cambio que hoy me produciría mayor alivio</label><textarea name="cambio_mayor_alivio"></textarea></div>
+    <div class="field"><label class="q">El cambio que produciría mayor mejora económica</label><textarea name="cambio_mayor_mejora_economica"></textarea></div>
+    <div class="field"><label class="q">La decisión que vengo postergando</label><textarea name="decision_postergada"></textarea></div>
+    <div class="field"><label class="q">Algo importante sobre mi experiencia que no apareció en esta carpeta</label><textarea name="algo_no_aparecio"></textarea></div>
+  </section>
+
+  <!-- 17 -->
+  <section class="card step" data-sec>
+    <div class="section-head"><span class="section-num">17</span><h2>Como aliada de este proyecto</h2></div>
+    <p class="section-note">Tu experiencia puede ayudar a crear herramientas pensadas desde la realidad cotidiana de los estudios.</p>
+
+    <div class="field">
+      <label class="q">Me gustaría</label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="participacion[]" value="Probar alguna herramienta piloto"><span>Probar herramienta piloto</span></label>
+        <label class="opt"><input type="checkbox" name="participacion[]" value="Opinar sobre futuras propuestas"><span>Opinar sobre futuras propuestas</span></label>
+        <label class="opt"><input type="checkbox" name="participacion[]" value="Participar en una charla con otras dueñas"><span>Charla con otras dueñas</span></label>
+        <label class="opt"><input type="checkbox" name="participacion[]" value="Recibir un resumen de los hallazgos"><span>Recibir resumen de hallazgos</span></label>
+        <label class="opt"><input type="checkbox" name="participacion[]" value="Prefiero participar solo en esta conversación"><span>Solo esta conversación</span></label>
+      </div>
+    </div>
+
+    <div class="field"><label class="q">¿Qué debería comprender alguien que quiera acompañar a dueñas de estudios?</label><textarea name="que_deberia_comprender"></textarea></div>
+    <div class="field"><label class="q">¿Qué herramienta o ayuda necesitaste y no encontraste?</label><textarea name="ayuda_no_encontrada"></textarea></div>
+    <div class="field"><label class="q">¿Qué consejo le darías a alguien que abre su primer estudio?</label><textarea name="consejo_primer_estudio"></textarea></div>
+
+    <div class="field cols2">
+      <div><label class="q">Tema para conversar — 1</label><input type="text" name="tema_conversar_1"></div>
+      <div><label class="q">Tema para conversar — 2</label><input type="text" name="tema_conversar_2"></div>
+    </div>
+    <div class="field"><label class="q">Tema para conversar — 3</label><input type="text" name="tema_conversar_3"></div>
+    <div class="field"><label class="q">Lo que me gustaría llevarme de la conversación</label><textarea name="que_llevarme"></textarea></div>
+  </section>
+
+  <div class="submit-card step">
+    <h2>Antes de enviar</h2>
+    <p>Revisá lo que escribiste. Al enviar, esta información llega de forma confidencial. Si es la primera vez que se usa este formulario, el destinatario deberá confirmar una vez el envío desde su casilla de correo.</p>
+    <button type="submit" class="send" id="sendBtn">Enviar carpeta por correo</button>
+    <div class="status" id="statusMsg"></div>
+  </div>
+
+  <footer class="note">Documento confidencial · Una pausa para mirar tu estudio</footer>
+</form>
+</div>
+
+
+
+
+<script src="formulario.js"></script>
+</body>
+</html>
